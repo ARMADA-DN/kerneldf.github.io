@@ -121,10 +121,15 @@ h1 {
 }
 
 .actions {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.action-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 34px;
 }
 
 .button {

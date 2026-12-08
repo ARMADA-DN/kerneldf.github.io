@@ -1,0 +1,237 @@
+main.post{padding-bottom:5rem}.post h1{font-size:clamp(2.8rem,7vw,5.1rem);letter-spacing:-.06em;line-height:1.04}.post header{padding:4rem 0 1rem}.post h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.12;letter-spacing:-.045em;margin:3.3rem 0 1rem}.post p,.post li{font-size:1.07rem;line-height:1.7}.post a{color:#08634b}.post figure{margin:2rem 0}.post figure img{display:block;width:100%;height:auto}.post figcaption,.post .byline{font-size:.88rem;color:#49584f;margin:.6rem 0}.post pre{padding:1rem;background:#142620;color:#f4fff8;overflow:auto;border-radius:6px;line-height:1.55}.post details,.compare,.post aside{background:#fff;border:1px solid var(--line);padding:1rem;margin:1rem 0}.post summary{cursor:pointer;font-weight:600}.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.compare strong{display:block;color:#076447}.post table{border-collapse:collapse;width:100%;background:#fff}.post th,.post td{text-align:left;padding:.45rem;border-bottom:1px solid var(--line)}.post .metric{display:block;font-size:1.5rem}.post .actions{margin:1rem 0}.bars{display:grid;gap:.8rem}.bars span{display:block;background:#087f5b;height:.8rem;width:var(--w);border-radius:2px}.bars b{font-size:.95rem}@media(max-width:540px){.compare{grid-template-columns:1fr}.post header{padding-top:2.5rem}.post table{font-size:.87rem}}
+
+/* Header, title, prose, and figures share one left edge. */
+.site-header,
+main.post {
+  width: min(calc(100% - 40px), 920px);
+  max-width: 920px;
+}
+
+.post article > header,
+.post article > p,
+.post article > h2,
+.post article > details,
+.post article > pre,
+.post article > aside,
+.post article > table,
+.post figure {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.post article > p {
+  margin-bottom: 1.5em;
+  font-size: clamp(1.05rem, 1.6vw, 1.16rem);
+  line-height: 1.8;
+}
+
+.post article > h2 {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.post header {
+  padding-block: clamp(2.5rem, 6vw, 4.25rem) clamp(1rem, 3vw, 1.5rem);
+}
+
+.post h1 {
+  max-width: none;
+  font-size: clamp(2.35rem, 5vw, 3.7rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.post .byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.post figure {
+  margin-block: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.post article a[target="_blank"]::after {
+  content: " ↗";
+  content: " ↗" / " (opens in a new tab)";
+  font-size: .85em;
+}
+
+.post article a[download]::after {
+  content: " ↓";
+  content: " ↓" / " (download)";
+  font-size: .85em;
+}
+
+.post aside.tutorial {
+  border-inline-start: 3px solid #087f5b;
+  scroll-margin-top: 1rem;
+}
+
+.post aside > p {
+  margin: .35rem 0 0;
+}
+
+.post figure.meme {
+  width: 72%;
+  max-width: var(--meme-max-width);
+  margin-inline: auto;
+}
+
+.meme-portrait {
+  --meme-max-width: 320px;
+}
+
+.meme-landscape {
+  --meme-max-width: 440px;
+}
+
+.meme-square {
+  --meme-max-width: 300px;
+}
+
+.citation {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.post .citation h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.post .citation p {
+  margin: .65rem 0 1rem;
+}
+
+.post .citation pre {
+  border: 1px solid var(--line);
+  background: #f6f8f7;
+  color: var(--ink);
+  font-size: .875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tradeoff-diagrams {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #fff;
+}
+
+.post .tradeoff-diagrams > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tradeoff-after {
+  /* Mask the replacement to the gate and its engineering-cost callout. */
+  clip-path: polygon(
+    48% 15%, 60% 15%, 65% 30%, 71% 29%, 74% 27%, 74% 34%,
+    74% 42%, 78% 45%, 99% 45%, 99% 70%, 81% 70%, 81% 79%,
+    57% 79%, 55.2% 63%, 55.5% 48%, 48% 47%
+  );
+  transform: translateY(-.8%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.tradeoff:has(details[open]) .tradeoff-after {
+  opacity: 1;
+  transition-delay: 340ms;
+}
+
+.tradeoff-drop {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: 64%;
+  padding: .34em .6em;
+  border: 1px solid #08634b;
+  border-radius: .3em;
+  background: #087f5b;
+  color: #fff;
+  font-size: clamp(.65rem, 2.3cqw, 1.15rem);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.tradeoff:has(details[open]) .tradeoff-drop {
+  display: block;
+  animation: tradeoff-drop 440ms ease-in both;
+}
+
+@keyframes tradeoff-drop {
+  0% { top: -12%; opacity: 0; }
+  20% { opacity: 1; }
+  76% { top: 35%; opacity: 1; }
+  100% { top: 35%; opacity: 0; }
+}
+
+.tradeoff-hulk {
+  position: absolute;
+  inset: 4% auto auto 14%;
+  width: 33%;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.tradeoff:has(details[open]) .tradeoff-hulk {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 180ms ease 340ms;
+}
+
+.tradeoff-hulk picture {
+  display: block;
+}
+
+.tradeoff-hulk span {
+  position: absolute;
+  inset: auto 0 4%;
+  color: #fff;
+  font-size: clamp(.65rem, 2.6cqw, 1.4rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 4px #000;
+}
+
+.post .tradeoff details {
+  margin: .65rem 0 0;
+  padding: .65rem .9rem;
+}
+
+.post .tradeoff details p {
+  margin: .5rem 0 0;
+  font-size: .95rem;
+}
+
+.tradeoff-reset,
+.tradeoff details[open] .tradeoff-show {
+  display: none;
+}
+
+.tradeoff details[open] .tradeoff-reset {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tradeoff .tradeoff-after,
+  .tradeoff:has(details[open]) .tradeoff-after,
+  .tradeoff:has(details[open]) .tradeoff-hulk {
+    transition: none;
+  }
+
+  .tradeoff:has(details[open]) .tradeoff-drop {
+    display: none;
+  }
+}
+
