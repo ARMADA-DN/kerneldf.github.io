@@ -224,16 +224,20 @@ h3 {
 }
 
 footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  padding: 34px 0 42px;
+  display: block;
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
 }
 
 footer p {
-  margin-bottom: 0;
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 0.85em;
 }
 
 @media (max-width: 700px) {
@@ -257,10 +261,6 @@ footer p {
 
   footer {
     display: block;
-  }
-
-  footer p + p {
-    margin-top: 5px;
   }
 }
 

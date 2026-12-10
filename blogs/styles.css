@@ -1,5 +1,24 @@
 .blog-index {
-  padding-block: clamp(2.75rem, 7vw, 5rem) 5rem;
+  padding-block: clamp(2.75rem, 7vw, 5rem) 3rem;
+}
+
+footer {
+  display: block;
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+footer p + p {
+  margin-top: 0.85em;
+}
+
+footer a[target="_blank"]::after {
+  content: " ↗";
+  content: " ↗" / " (opens in a new tab)";
+  font-size: 0.85em;
 }
 
 .blog-index h1 {
