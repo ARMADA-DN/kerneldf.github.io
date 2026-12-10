@@ -93,9 +93,9 @@ footer a[target="_blank"]::after {
   --meme-max-width: 300px;
 }
 
-.meme-wide {
-  --meme-max-width: 720px;
-  width: min(100%, var(--meme-max-width));
+.post figure.meme.meme-wide {
+  width: 100%;
+  max-width: none;
 }
 
 .citation {
